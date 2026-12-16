@@ -19,4 +19,4 @@
 - ダウンロードした exe は、リリースに添付の `SHA256SUMS.txt` と照合できます(PowerShell で `Get-FileHash .\pocketdeck.exe -Algorithm SHA256`)。
 - インターネット上のサーバーとは通信しません。通信は同じ LAN のスマホと PC の間だけです。
 
-不具合の報告や感想は [X(@MIKUPro_Love)](https://x.com/MIKUPro_Love) でお寄せください。
+不具合の報告や感想は、ハッシュタグ #PocketDeck を付けて X に投稿するか、[@MIKUPro_Love](https://x.com/MIKUPro_Love) までお寄せください。配布ページの「X で感想を投稿する」ボタンから、下書き入りの投稿画面を開けます。
