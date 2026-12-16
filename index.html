@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketDeck ベータ版 | スマホが PC のショートカットパッドになる</title>
+<meta name="description" content="QR コードを読むだけで、スマホが Windows PC のショートカットパッドに。スマホへのインストール不要、アカウント不要。ベータ版を配布中です。">
+<meta property="og:title" content="PocketDeck ベータ版">
+<meta property="og:description" content="QR コードを読むだけで、スマホが PC のショートカットパッドに。インストール不要、アカウント不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amz-jpcslr.github.io/pocketdeck-releases/">
+<meta property="og:image" content="https://amz-jpcslr.github.io/pocketdeck-releases/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<style>
+  :root {
+    --bg: #eef1f6; --card: #fff; --ink: #141a2b; --sub: #555e72; --line: #d9dee8;
+    --blue: #2f55f5; --yellow: #f6b81a; --navy: #1c2240; --warn-bg: #fff6e0; --warn: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.8;
+    font-family: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { padding: 18px 0; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
+  .logo svg { width: 32px; height: 32px; }
+  .badge { background: var(--navy); color: #fff; font-size: 12px; padding: 2px 10px; border-radius: 99px; font-weight: 700; }
+  nav.links { display: flex; gap: 18px; font-size: 14px; }
+  nav.links a { color: var(--sub); text-decoration: none; }
+  nav.links a:hover { color: var(--ink); }
+
+  .hero { padding: 24px 20px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.3; margin: 0 0 16px; letter-spacing: .01em; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p.lead { font-size: 18px; color: var(--sub); margin: 0 0 24px; }
+  .hero img { width: 100%; height: auto; border-radius: 16px; display: block; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--blue); color: #fff; text-decoration: none;
+    font-weight: 800; padding: 14px 26px; border-radius: 12px; font-size: 17px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+  .meta { font-size: 13px; color: var(--sub); }
+
+  section { padding: 48px 0; }
+  section h2 { font-size: 28px; margin: 0 0 8px; }
+  section p.sec-lead { color: var(--sub); margin: 0 0 28px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 16px; padding: 22px; border: 1px solid var(--line); }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--sub); font-size: 15px; }
+  .feature img { width: 100%; height: 280px; object-fit: contain; background: var(--bg); border-radius: 12px; display: block; margin-bottom: 14px; padding: 12px; }
+  .feature img.fill { object-fit: cover; object-position: left top; padding: 0; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.steps > li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 20px 72px; position: relative; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 20px; top: 18px; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-weight: 800; display: grid; place-items: center;
+  }
+  ol.steps h3 { margin: 0 0 4px; font-size: 18px; }
+  ol.steps p { margin: 4px 0 0; color: var(--sub); }
+  .note { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-top: 10px; }
+  kbd { background: #f3f4f8; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-family: inherit; font-size: .9em; }
+  code { background: #f3f4f8; border-radius: 6px; padding: 1px 6px; font-size: .9em; word-break: break-all; }
+  pre { background: var(--navy); color: #e6e9f5; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+
+  table.req { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  table.req th, table.req td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.req tr:last-child th, table.req tr:last-child td { border-bottom: 0; }
+  table.req th { width: 9em; background: #f7f8fb; font-weight: 700; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; position: relative; padding-right: 28px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 22px; color: var(--sub); }
+  details[open] summary::after { content: "−"; }
+  details .body { padding: 0 0 16px; color: var(--sub); }
+  details .body ul { padding-left: 1.2em; margin: 6px 0; }
+
+  .privacy { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .privacy .card { padding: 18px; }
+  .privacy .card h3 { font-size: 16px; }
+  .yes::before { content: "✓ "; color: #1a8f4c; font-weight: 800; }
+  .no::before { content: "✕ "; color: #c62828; font-weight: 800; }
+
+  footer { padding: 40px 0 60px; color: var(--sub); font-size: 13px; border-top: 1px solid var(--line); margin-top: 24px; }
+  @media (max-width: 640px) {
+    nav.links { display: none; }
+    ol.steps > li { padding-left: 64px; }
+    table.req th { width: 6.5em; }
+  }
+</style>
+</head>
+<body>
+<!--
+  公開用リポジトリ AMZ-jpcslr/pocketdeck-releases の GitHub Pages で配信する。
+  ダウンロードは常に最新の Release を指すので、リリースごとの書き換えは要らない。
+  公開前に書き換えるところ:
+  - X_URL:ベータテストの募集・フィードバック用の X のポスト(またはアカウント)
+-->
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1c2240"/><rect x="7" y="7" width="8" height="8" rx="2" fill="#f6b81a"/><rect x="17" y="7" width="8" height="8" rx="2" fill="#fff"/><rect x="7" y="17" width="8" height="8" rx="2" fill="#fff"/><rect x="17" y="17" width="8" height="8" rx="2" fill="#fff"/></svg>
+      PocketDeck <span class="badge">ベータ</span>
+    </a>
+    <nav class="links">
+      <a href="#setup">はじめかた</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#privacy">プライバシー</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+    <h1>スマホが、PC の<br><em>ショートカットパッド</em>になる</h1>
+    <p class="lead">PC に表示された QR コードをスマホで読むだけ。スマホへのアプリのインストールも、アカウント登録もいりません。</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/AMZ-jpcslr/pocketdeck-releases/releases/latest/download/pocketdeck.exe" id="download">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        Windows 版をダウンロード
+      </a>
+      <a class="btn ghost" href="#setup">はじめかた</a>
+    </div>
+    <p class="meta">ベータ版(<a href="https://github.com/AMZ-jpcslr/pocketdeck-releases/releases">更新履歴</a>)・ Windows 10 / 11(64 bit)・ exe ひとつ(約 1MB)・ 無料</p>
+    </div>
+    <img src="img/hero.webp" width="1600" height="1422" alt="スマホに PowerPoint 用のボタンが並び、PC の設定画面でボタンを編集している様子">
+  </div>
+
+  <section id="overview">
+    <div class="wrap">
+      <h2>30 秒でわかる PocketDeck</h2>
+      <p class="sec-lead">PC で exe を起動し、スマホで QR を読む。それだけで、スマホのボタンが PC のショートカットキーになります。</p>
+      <div class="grid3">
+        <div class="card feature">
+          <img src="img/boards.webp" width="1000" height="962" alt="PowerPoint と CLIP STUDIO PAINT で、スマホのボタンが切り替わる様子" loading="lazy">
+          <h3>使うアプリで、ボタンが切り替わる</h3>
+          <p>PowerPoint、CLIP STUDIO PAINT、Photoshop、Discord、Zoom など。前面のアプリに合わせて、スマホの盤面が自動で変わります。</p>
+        </div>
+        <div class="card feature">
+          <img src="img/gesture.webp" width="613" height="1000" alt="スマホの画面全体をなぞって操作するジェスチャー盤" loading="lazy">
+          <h3>手元を見ずに、なぞって操作</h3>
+          <p>左右のスワイプで取り消しとやり直し、上下のドラッグでブラシの大きさ。絵を描きながら、画面から目を離さずに使えます。</p>
+        </div>
+        <div class="card feature">
+          <img class="fill" src="img/settings.webp" width="1600" height="1000" alt="PC のブラウザで開く設定画面" loading="lazy">
+          <h3>ボタンは PC で自由に編集</h3>
+          <p>キー、アプリの起動、音量、OBS のシーン切り替え。PowerPoint のレーザーポインターやペンは、スマホのタッチパッドで動かせます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <div class="wrap">
+      <h2>動作環境</h2>
+      <p class="sec-lead">PC とスマホが同じ Wi-Fi につながっていれば使えます。</p>
+      <table class="req">
+        <tr><th>PC</th><td>Windows 10 / 11(64 bit)</td></tr>
+        <tr><th>スマホ</th><td>iPhone / iPad の Safari、Android の Chrome など、最近のブラウザ</td></tr>
+        <tr><th>ネットワーク</th><td>PC とスマホが<strong>同じ Wi-Fi(LAN)</strong>につながっていること。ゲスト Wi-Fi や公衆 Wi-Fi ではつながらないことがあります</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div class="wrap">
+      <h2>はじめかた</h2>
+      <p class="sec-lead">インストーラーはありません。exe をダウンロードして起動するだけです。</p>
+      <ol class="steps">
+        <li>
+          <h3>exe をダウンロードして、置き場所を決める</h3>
+          <p><code>pocketdeck.exe</code> を、たとえば <code>C:\Users\(ユーザー名)\PocketDeck</code> のような決まったフォルダに置きます。</p>
+          <p class="note">あとで exe を別のフォルダに移すと、手順 3 の「接続を許可する」をやり直す必要があります。</p>
+        </li>
+        <li>
+          <h3>ダブルクリックで起動する</h3>
+          <p>「Windows によって PC が保護されました」と表示されたら、<strong>「詳細情報」→「実行」</strong>を押してください。ベータ版はまだコード署名をしていないため、この表示が出ます(<a href="#faq-smartscreen">詳しく</a>)。</p>
+          <p>起動すると、画面右下のタスクトレイにアイコンが出て、PC のブラウザに設定画面と QR コードが開きます。</p>
+        </li>
+        <li>
+          <h3>初回だけ「接続を許可する」を押す</h3>
+          <p>設定画面の「接続を許可する」を押し、管理者の確認画面で「はい」を押します。スマホから PC につながるように、Windows のファイアウォールに許可を登録します。</p>
+        </li>
+        <li>
+          <h3>スマホで QR コードを読む</h3>
+          <p>PC と同じ Wi-Fi につないだスマホのカメラで QR コードを読み、開いたページのボタンを押してみてください。ブラウザの「ホーム画面に追加」をしておくと、次からはアイコンから開けます。</p>
+        </li>
+      </ol>
+
+      <h3 style="margin-top:36px">次からの起動</h3>
+      <p>使うときに <code>pocketdeck.exe</code> をダブルクリックするだけです。QR をもう一度出したいときは、トレイアイコンをダブルクリックします。</p>
+      <p>PC の起動時に自動で立ち上げたい場合は、<kbd>Win</kbd> + <kbd>R</kbd> で <code>shell:startup</code> と入力して開いたフォルダに、<code>pocketdeck.exe</code> のショートカットを置いてください。終了はトレイアイコンの右クリック →「終了」です。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>よくある質問</h2>
+      <p class="sec-lead">つまずきやすいところをまとめました。</p>
+
+      <details id="faq-smartscreen">
+        <summary>「Windows によって PC が保護されました」と出て起動できない</summary>
+        <div class="body">
+          <p>Microsoft Defender SmartScreen の表示です。PocketDeck のベータ版はまだコード署名(配布元を証明する電子署名)をしておらず、ダウンロード数も少ないため表示されます。「詳細情報」を押すと出てくる「実行」ボタンで起動できます。</p>
+          <p>ダウンロードしたファイルが配布しているものと同じかを確かめたい場合は、PowerShell で次のコマンドを実行し、表示された値が下の SHA-256 と一致するか見てください。</p>
+          <pre><code>Get-FileHash .\pocketdeck.exe -Algorithm SHA256</code></pre>
+          <p>各バージョンの SHA-256 は、<a href="https://github.com/AMZ-jpcslr/pocketdeck-releases/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>(最新版)と<a href="https://github.com/AMZ-jpcslr/pocketdeck-releases/releases">リリース一覧</a>に載せています。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>スマホからつながらない</summary>
+        <div class="body">
+          <ul>
+            <li><strong>同じ Wi-Fi か確認してください。</strong>スマホがモバイルデータ通信になっていないか、PC が別のネットワークにつながっていないかを見てください。</li>
+            <li><strong>設定画面に「接続を許可する」が出たままなら</strong>、もう一度押して、管理者の確認で「はい」を選んでください。exe を移動したときもやり直しが必要です。</li>
+            <li><strong>ゲスト Wi-Fi、ホテルやカフェの Wi-Fi</strong>は、端末どうしの通信が禁止されていることが多く、つながりません。</li>
+            <li><strong>「トークンが違います」と出たら</strong>、PC で PocketDeck を起動し直したなどでトークンが新しくなっています。PC に出ている QR を読み直してください。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>ファイアウォールの警告が出た / 「キャンセル」を押してしまった</summary>
+        <div class="body">
+          <p>「Windows セキュリティの重要な警告」が出たら「アクセスを許可する」を押してください。</p>
+          <p>「キャンセル」を押してしまった場合は、Windows がブロックするルールを作るためつながらなくなります。Windows セキュリティ →「ファイアウォールとネットワーク保護」→「ファイアウォールによるアプリケーションの許可」で、PocketDeck の項目にチェックを入れるか削除してから、設定画面の「接続を許可する」を押し直してください。</p>
+          <p>ノートンやウイルスバスターなどのセキュリティソフトを使っている場合は、そのソフトのファイアウォールでも PocketDeck を許可する必要があることがあります。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>特定のアプリだけ、ボタンを押しても反応しない</summary>
+        <div class="body">
+          <p>「管理者として実行」しているアプリ(一部のゲームや管理ツール、タスクマネージャーなど)には、Windows の仕組み上、通常の権限で動く PocketDeck からキーを送れません。</p>
+          <p>そのアプリを通常どおり起動するか、どうしても必要なときだけ PocketDeck も右クリック →「管理者として実行」で起動してください。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>iPhone / iPad で振動しない</summary>
+        <div class="body">
+          <p>iPhone / iPad の Safari は、Web ページからの振動に対応していません。押したボタンが光る表示で確認できます。Android の Chrome では振動します。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>ほかの人に一時的に使わせたい</summary>
+        <div class="body">
+          <p>PC に表示される接続用 QR は、あなた専用の合言葉が入っているので人に見せないでください。ほかの人に使ってもらうときは、設定画面の「ゲスト」でゲスト QR を発行します。選んだ盤面だけを、決めた時間(30 分〜24 時間)だけ使えて、「取り消す」を押すとすぐに切断されます。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>アンインストールしたい</summary>
+        <div class="body">
+          <ul>
+            <li>トレイアイコンの右クリック →「終了」で終了し、<code>pocketdeck.exe</code> を削除します。</li>
+            <li>設定も消す場合は、エクスプローラーのアドレス欄に <code>%APPDATA%\PocketDeck</code> と入力して開いたフォルダを削除します。</li>
+            <li>ファイアウォールの許可も消す場合は、管理者の PowerShell で <code>netsh advfirewall firewall delete rule name=PocketDeck</code> を実行します。</li>
+            <li>自動起動を設定していた場合は、<code>shell:startup</code> のショートカットも削除します。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>プライバシーとセキュリティ</h2>
+      <p class="sec-lead">PocketDeck は、あなたの PC とスマホの間だけで動きます。</p>
+      <div class="privacy">
+        <div class="card">
+          <h3>送らないもの</h3>
+          <p class="no">アカウント登録はありません</p>
+          <p class="no">利用状況の送信(テレメトリ)はありません</p>
+          <p class="no">インターネット上のサーバーとは通信しません</p>
+        </div>
+        <div class="card">
+          <h3>つながる相手</h3>
+          <p class="yes">同じ LAN のスマホだけ(ファイアウォールの許可も同じネットワークに限定)</p>
+          <p class="yes">接続には、起動のたびに作り直されるランダムな合言葉(トークン)が必要</p>
+        </div>
+        <div class="card">
+          <h3>スマホからできること</h3>
+          <p class="yes">PC で設定したボタンを押すことだけ</p>
+          <p class="no">スマホから任意のコマンドやキーは送れません</p>
+          <p class="no">設定画面はこの PC からしか開けません</p>
+        </div>
+        <div class="card">
+          <h3>保存される場所</h3>
+          <p>設定とログはこの PC の <code>%APPDATA%\PocketDeck</code> にだけ保存されます。スマホのブラウザには、次回すぐつながるためのトークンだけが保存されます。</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px">LAN 内の通信は暗号化していません。自宅や職場など、信頼できる Wi-Fi で使ってください。共用の Wi-Fi で使ったあとは、トレイメニューの「トークンを再生成」を押すと、それまでの接続をすべて無効にできます。</p>
+    </div>
+  </section>
+
+  <section id="beta">
+    <div class="wrap">
+      <h2>ベータテストに参加する</h2>
+      <p class="sec-lead">不具合の報告、「ここが分かりにくい」、「このアプリの盤面がほしい」など、どんな声でも歓迎です。</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/AMZ-jpcslr/pocketdeck-releases/releases/latest/download/pocketdeck.exe">Windows 版をダウンロード</a>
+        <a class="btn ghost" href="X_URL" rel="noopener">X でフィードバックを送る</a>
+      </div>
+      <p class="meta" style="margin-top:12px">報告のときは、Windows のバージョン、スマホの機種とブラウザ、起きたことを書いてもらえると助かります。ログはトレイメニューの「ログフォルダを開く」から見られます(ログにトークンは記録されません)。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    PocketDeck ベータ版。ベータ版は予告なく仕様が変わることがあります。ご利用は自己責任でお願いします。<br>
+    Windows、PowerPoint は Microsoft Corporation の、CLIP STUDIO PAINT は株式会社セルシスの、Photoshop は Adobe Inc. の商標です。
+  </div>
+</footer>
+</body>
+</html>
